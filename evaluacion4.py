@@ -8,7 +8,6 @@ def mostrar_menu():
     print("6. Salir")
     print("=====================================")
 
-
 def leer_opcion():
     elegida = 0
     while elegida == 0:
@@ -94,3 +93,59 @@ def eliminar_paciente(lista_clinica):
         print("Paciente eliminado.")
     else:
         print("El paciente '" + nombre_borrar + "' no se encuentra registrado.")
+
+def actualizar_estado(lista_clinica):
+    for ficha in lista_clinica:
+        if ficha["temperatura"] <= 37.0:
+            ficha["atendido"] = True
+        else:
+            ficha["atendido"] = False
+
+
+def mostrar_pacientes(lista_clinica):
+    actualizar_estado(lista_clinica)
+    print("=== LISTA DE PACIENTES ===")
+    for ficha in lista_clinica:
+        if ficha["atendido"] == True:
+            etiqueta_estado = "ATENDIDO"
+        else:
+            etiqueta_estado = "REQUIERE ATENCION"
+        print("Nombre:", ficha["nombre"])
+        print("Edad:", ficha["edad"])
+        print("Temperatura:", ficha["temperatura"])
+        print("Estado:", etiqueta_estado)
+        print("********************************************")
+
+
+# Programa que ve el cliente
+lista_clinica = []
+
+while True:
+    mostrar_menu()
+    seleccion = leer_opcion()
+
+    if seleccion == 1:
+        agregar_paciente(lista_clinica)
+    elif seleccion == 2:
+        nombre_consulta = input("Nombre del paciente a buscar: ")
+        ubicacion = buscar_paciente(lista_clinica, nombre_consulta)
+        if ubicacion != -1:
+            print("Encontrado en la posición:", ubicacion)
+            print("Nombre:", lista_clinica[ubicacion]["nombre"])
+            print("Edad:", lista_clinica[ubicacion]["edad"])
+            print("Temperatura:", lista_clinica[ubicacion]["temperatura"])
+            print("Atendido:", lista_clinica[ubicacion]["atendido"])
+        else:
+            print("Paciente no encontrado.")
+    elif seleccion == 3:
+        eliminar_paciente(lista_clinica)
+    elif seleccion == 4:
+        actualizar_estado(lista_clinica)
+        print("Estados actualizados.")
+    elif seleccion == 5:
+        mostrar_pacientes(lista_clinica)
+    elif seleccion == 6:
+        print("Gracias por usar el sistema. Vuelva Pronto")
+        break
+
+# Yo estructure el programa separando cada tarea en funciones y pasando la lista de pacientes como parametro en vez de usar variables globales, asi cada funcion recibe lo que necesita y deja el codigo mas ordenado y facil de revisar, ademas deje buscar_paciente devolviendo -1 cuando no encuentra a alguien para reutilizar esa misma logica al buscar y al eliminar sin repetir codigo, y en el ciclo principal use while True con break en la opcion 6 para salir
