@@ -49,3 +49,48 @@ def validar_temperatura(dato_temp):
     except:
         cumple = False
     return cumple
+
+def agregar_paciente(lista_clinica):
+    nombre_ingresado = input("Nombre del paciente: ")
+    dato_edad = input("Edad del paciente: ")
+    dato_temp = input("Temperatura del paciente (35.0 - 42.0): ")
+
+    revisa_nombre = validar_nombre(nombre_ingresado)
+    revisa_edad = validar_edad(dato_edad)
+    revisa_temp = validar_temperatura(dato_temp)
+
+    if revisa_nombre == False:
+        print("Error: el nombre no puede estar vacío ni ser solo espacios.")
+    if revisa_edad == False:
+        print("Error: la edad debe ser un número entero mayor que 0.")
+    if revisa_temp == False:
+        print("Error: la temperatura debe ser un número entre 35.0 y 42.0.")
+
+    if revisa_nombre and revisa_edad and revisa_temp:
+        lista_clinica.append({
+            "nombre": nombre_ingresado,
+            "edad": int(dato_edad),
+            "temperatura": float(dato_temp),
+            "atendido": False
+        })
+        print("Paciente agregado con éxito.")
+    else:
+        print("No se guardó el paciente porque hay datos inválidos.")
+
+
+def buscar_paciente(lista_clinica, nombre_objetivo):
+    indice_hallado = -1
+    for casilla in range(len(lista_clinica)):
+        if lista_clinica[casilla]["nombre"] == nombre_objetivo:
+            indice_hallado = casilla
+    return indice_hallado
+
+
+def eliminar_paciente(lista_clinica):
+    nombre_borrar = input("Nombre del paciente a eliminar: ")
+    ubicacion = buscar_paciente(lista_clinica, nombre_borrar)
+    if ubicacion != -1:
+        del lista_clinica[ubicacion]
+        print("Paciente eliminado.")
+    else:
+        print("El paciente '" + nombre_borrar + "' no se encuentra registrado.")
